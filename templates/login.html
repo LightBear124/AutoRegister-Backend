@@ -1,0 +1,40 @@
+<!-- templates/login.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Авторизация</title>
+    <link rel="stylesheet" href="/static/style.css?v=21">
+</head>
+<body>
+
+<header>
+    <a href="/">Главная</a>
+</header>
+
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="auth-badge">Система автоматического паспортного контроля</div>
+        <h2>Вход в систему</h2>
+        <p class="auth-subtitle">
+            После входа вы попадёте на главную страницу, откуда сможете перейти к своему терминалу и рейсам.
+        </p>
+
+        {{if .Error}}
+        <p class="error-text">{{.Error}}</p>
+        {{end}}
+
+        <form method="POST" action="/login" class="auth-form">
+            <label for="login">Логин</label>
+            <input id="login" type="text" name="login" placeholder="Введите логин">
+
+            <label for="password">Пароль</label>
+            <input id="password" type="password" name="password" placeholder="Введите пароль">
+
+            <button type="submit">Войти</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

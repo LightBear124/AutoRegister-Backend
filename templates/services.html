@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Паспорта в системе</title>
+    <link rel="stylesheet" href="/static/style.css?v=9">
+</head>
+<body>
+
+<header>
+    <a href="/">Домой</a>
+
+    <form method="GET" action="/services">
+        <input type="text" name="q" value="{{.SearchQuery}}" placeholder="Поиск по ФИО, номеру паспорта, гражданству">
+        <button type="submit">Поиск</button>
+    </form>
+
+    {{if .RequestID}}
+    <a href="/request/{{.RequestID}}">Факт пересечения №{{.RequestID}} ({{.CartCount}})</a>
+    {{else}}
+    <span>Пересечение отсутствует</span>
+    {{end}}
+</header>
+
+<div style="display:none">
+    <p>request_id: {{.RequestID}}</p>
+    <p>cart_count: {{.CartCount}}</p>
+    {{range .Services}}
+    <p>image_url: {{.ImageURL}}</p>
+    <p>video_url: {{.VideoURL}}</p>
+    {{end}}
+</div>
+
+<div class="grid">
+{{range .Services}}
+    <div class="card">
+        <a class="card-link" href="/services/{{.ID}}">
+            <img src="{{.ImageURL}}">
+            <h3>{{.FullName}}</h3>
+            <p>Паспорт: {{.PassportNumber}}</p>
+            <p>Гражданство: {{.Citizenship}}</p>
+            <p>Срок действия: {{.ExpiryDate.Format "02.01.2006"}}</p>
+        </a>
+
+        <form method="POST" action="/request/add" class="card-form">
+            <input type="hidden" name="passport_id" value="{{.ID}}">
+            <button type="submit">Добавить в заявку</button>
+        </form>
+    </div>
+{{end}}
+</div>
+
+</body>
+</html>

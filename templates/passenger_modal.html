@@ -1,0 +1,57 @@
+<!-- templates/passenger_modal.html -->
+<div class="modal-card">
+    <div class="modal-header">
+        <h3>{{.Passenger.FullName}}</h3>
+        <p><strong>Рейс:</strong> {{.Passenger.Flight.FlightNumber}}</p>
+        <p><strong>Терминал:</strong> {{.Passenger.Flight.Terminal.Name}}</p>
+    </div>
+
+    <div class="modal-body">
+        <div class="modal-section">
+            <h4>Данные пассажира</h4>
+            <p><strong>Место:</strong> {{.Passenger.SeatNumber}}</p>
+            <p><strong>Дата рождения:</strong> {{.Passenger.BirthDate.Format "02.01.2006"}}</p>
+            <p><strong>Количество прошлых поездок:</strong> {{.Passenger.PreviousTripsCount}}</p>
+        </div>
+
+        <div class="modal-section">
+            <h4>Паспортные данные</h4>
+            <p><strong>Номер паспорта:</strong> {{.Passenger.Passport.PassportNumber}}</p>
+            <p><strong>Гражданство:</strong> {{.Passenger.Passport.Citizenship}}</p>
+            <p><strong>Срок действия:</strong> {{.Passenger.Passport.ExpiryDate.Format "02.01.2006"}}</p>
+            <p>{{.Passenger.Passport.Description}}</p>
+
+            {{if .Passenger.Passport.ImageURL}}
+            <img src="{{.Passenger.Passport.ImageURL}}" class="modal-passport-image">
+            {{end}}
+        </div>
+
+        <div class="modal-section">
+            <h4>Предыдущие пересечения границы</h4>
+            {{if .PreviousCrossings}}
+                {{range .PreviousCrossings}}
+                <div class="history-item">
+                    <p><strong>Заявка:</strong> №{{.BorderCrossing.ID}}</p>
+                    <p><strong>Терминал:</strong> {{.BorderCrossing.Terminal.Name}}</p>
+                    <p><strong>Рейс:</strong> {{.BorderCrossing.Flight.FlightNumber}}</p>
+                    <p><strong>Решение:</strong> {{.Decision}}</p>
+                </div>
+                {{end}}
+            {{else}}
+                <p>История пересечений отсутствует.</p>
+            {{end}}
+        </div>
+
+        <div class="modal-actions">
+            <form method="POST" action="/request/add-passenger" class="modal-form">
+                <input type="hidden" name="passenger_id" value="{{.Passenger.ID}}">
+                <input type="hidden" name="back_url" value="/flights/{{.Passenger.FlightID}}">
+                <button type="submit" class="primary-button">Добавить в заявку</button>
+            </form>
+
+            {{if .RequestID}}
+            <a href="/request/{{.RequestID}}" class="secondary-button">Открыть текущую заявку</a>
+            {{end}}
+        </div>
+    </div>
+</div>

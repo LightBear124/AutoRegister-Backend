@@ -1,0 +1,54 @@
+<!-- templates/flights.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Рейсы терминала</title>
+    <link rel="stylesheet" href="/static/style.css?v=22">
+</head>
+<body>
+
+<header>
+    <a href="/home">Домой</a>
+    <a href="/flights">Рейсы</a>
+
+    {{if .RequestID}}
+    <a href="/request/{{.RequestID}}">Текущая заявка ({{.CartCount}})</a>
+    {{end}}
+
+    <a href="/logout">Выход</a>
+</header>
+
+<div class="page-shell">
+    <div class="page-card">
+        <h1>Рейсы</h1>
+
+        <div class="user-summary">
+            <p><strong>Пользователь:</strong> {{.CurrentUser.FullName}}</p>
+            <p><strong>Роль:</strong> {{.CurrentUser.Role}}</p>
+            {{if .CurrentUser.Terminal}}
+            <p><strong>Терминал:</strong> {{.CurrentUser.Terminal.Name}}</p>
+            {{else}}
+            <p><strong>Терминал:</strong> все терминалы</p>
+            {{end}}
+        </div>
+
+        <div class="flights-grid">
+            {{range .Flights}}
+            <a class="flight-card" href="/flights/{{.ID}}">
+                <div class="flight-card-top">
+                    <h3>{{.FlightNumber}}</h3>
+                    <span class="status-chip">{{.Status}}</span>
+                </div>
+                <p><strong>Терминал:</strong> {{.Terminal.Name}}</p>
+                <p><strong>Направление:</strong> {{.Direction}}</p>
+                <p><strong>Маршрут:</strong> {{.RouteName}}</p>
+                <p><strong>Дата:</strong> {{.FlightDate.Format "02.01.2006 15:04"}}</p>
+            </a>
+            {{end}}
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

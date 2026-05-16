@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Заявка на пересечение границы</title>
+    <link rel="stylesheet" href="/static/style.css?v=25">
+</head>
+<body>
+
+<header>
+    <a href="/home">Домой</a>
+    <a href="/flights">Рейсы</a>
+    <a href="/logout">Выход</a>
+</header>
+
+<div class="page-shell">
+    <div class="page-card">
+        <div class="request-header">
+            <div>
+                <h1>Заявка №{{.RequestID}}</h1>
+                <p><strong>Терминал:</strong> {{.TerminalName}}</p>
+                <p><strong>Рейс:</strong> {{.FlightNumber}}</p>
+                <p><strong>Статус:</strong> {{.Status}}</p>
+                <p><strong>Результат проверки:</strong> {{.Result}}</p>
+                <p><strong>Количество допущенных:</strong> {{.ApprovedCount}}</p>
+            </div>
+
+            <div class="request-top-actions">
+                {{if eq .Status "draft"}}
+                <form method="POST" action="/request/complete/{{.RequestID}}" class="inline-form">
+                    <button type="submit" class="complete-button">Завершить выполнением</button>
+                </form>
+
+                <form method="POST" action="/request/reject/{{.RequestID}}" class="inline-form">
+                    <button type="submit" class="reject-button">Завершить отказом</button>
+                </form>
+
+                <form method="POST" action="/request/delete/{{.RequestID}}" class="inline-form">
+                    <button type="submit" class="delete-button">Удалить заявку</button>
+                </form>
+                {{end}}
+            </div>
+        </div>
+
+        <h2>Пассажиры в заявке</h2>
+
+        <div class="table-wrap">
+            <table class="passengers-table">
+                <thead>
+                    <tr>
+                        <th>Очередь</th>
+                        <th>ФИО</th>
+                        <th>Паспорт</th>
+                        <th>Гражданство</th>
+                        <th>Место</th>
+                        <th>Решение</th>
+                        <th>Главный</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{range .Items}}
+                    <tr>
+                        <td>{{.QueueNumber}}</td>
+                        <td>{{.Passenger.FullName}}</td>
+                        <td>{{.Passenger.Passport.PassportNumber}}</td>
+                        <td>{{.Passenger.Passport.Citizenship}}</td>
+                        <td>{{.Passenger.SeatNumber}}</td>
+                        <td>{{.Decision}}</td>
+                        <td>{{if .IsMain}}Да{{else}}Нет{{end}}</td>
+                        <td>
+                            {{if eq $.Status "draft"}}
+                            <div class="decision-actions">
+                                <form method="POST" action="/request/allow">
+                                    <input type="hidden" name="crossing_id" value="{{$.RequestID}}">
+                                    <input type="hidden" name="passenger_id" value="{{.PassengerID}}">
+                                    <button type="submit" class="allow-button">Пропустить</button>
+                                </form>
+
+                                <form method="POST" action="/request/deny">
+                                    <input type="hidden" name="crossing_id" value="{{$.RequestID}}">
+                                    <input type="hidden" name="passenger_id" value="{{.PassengerID}}">
+                                    <button type="submit" class="deny-button">Отказать</button>
+                                </form>
+                            </div>
+                            {{else}}
+                            <span class="actions-disabled">Заявка закрыта</span>
+                            {{end}}
+                        </td>
+                    </tr>
+                    {{end}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

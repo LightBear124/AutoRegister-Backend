@@ -1,0 +1,67 @@
+<!-- templates/home.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Система автоматического паспортного контроля</title>
+    <link rel="stylesheet" href="/static/style.css?v=21">
+</head>
+<body>
+
+<header>
+    <a href="/home">Домой</a>
+
+    {{if .CurrentUser}}
+    <a href="/flights">Терминал и рейсы</a>
+    {{if .RequestID}}
+    <a href="/request/{{.RequestID}}">Текущая заявка ({{.CartCount}})</a>
+    {{end}}
+    <a href="/logout">Выход</a>
+    {{end}}
+</header>
+
+<div class="home-page">
+    <section class="hero-block">
+        <div class="hero-text">
+            <div class="hero-badge">Пограничный контроль</div>
+            <h1>Система автоматического паспортного контроля</h1>
+            <p>
+                Система предназначена для работы операторов терминалов и модератора.
+                После авторизации пользователь получает доступ к своему терминалу, рейсам,
+                пассажирам и фактам пересечения границы.
+            </p>
+
+            {{if .CurrentUser}}
+            <div class="hero-actions">
+                <a class="primary-button" href="/flights">Открыть терминал и рейсы</a>
+                {{if .RequestID}}
+                <a class="secondary-button" href="/request/{{.RequestID}}">Открыть текущую заявку</a>
+                {{end}}
+            </div>
+            {{end}}
+        </div>
+
+        <div class="hero-card">
+            {{if .CurrentUser}}
+            <div class="hero-empty">
+                <div>
+                    <p><strong>Пользователь:</strong> {{.CurrentUser.FullName}}</p>
+                    <p><strong>Роль:</strong> {{.CurrentUser.Role}}</p>
+                    {{if .CurrentUser.Terminal}}
+                    <p><strong>Терминал:</strong> {{.CurrentUser.Terminal.Name}}</p>
+                    {{else}}
+                    <p><strong>Терминал:</strong> все терминалы</p>
+                    {{end}}
+                </div>
+            </div>
+            {{else}}
+            <div class="hero-empty">
+                Пользователь не авторизован
+            </div>
+            {{end}}
+        </div>
+    </section>
+</div>
+
+</body>
+</html>

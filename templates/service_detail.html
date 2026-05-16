@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Карточка паспорта</title>
+    <link rel="stylesheet" href="/static/style.css?v=9">
+</head>
+<body>
+
+<header>
+    <a href="/">Домой</a>
+    {{if .RequestID}}
+    <a href="/request/{{.RequestID}}">Факт пересечения №{{.RequestID}} ({{.CartCount}})</a>
+    {{end}}
+</header>
+
+<div class="detail">
+    <img src="{{.Service.ImageURL}}">
+
+    <h2>{{.Service.FullName}}</h2>
+
+    <p>Номер паспорта: {{.Service.PassportNumber}}</p>
+    <p>Гражданство: {{.Service.Citizenship}}</p>
+    <p>Срок действия: {{.Service.ExpiryDate.Format "02.01.2006"}}</p>
+
+    <p>{{.Service.Description}}</p>
+
+    {{if .Service.VideoURL}}
+    <video autoplay muted loop controls>
+        <source src="{{.Service.VideoURL}}" type="video/mp4">
+    </video>
+    {{end}}
+</div>
+
+</body>
+</html>

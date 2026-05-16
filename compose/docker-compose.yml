@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: webapp_lab2_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: webapp_lab2
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_lab2_data:/var/lib/postgresql/data
+
+  adminer:
+    image: adminer
+    container_name: webapp_lab2_adminer
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    ports:
+      - "8081:8080"
+
+volumes:
+  postgres_lab2_data:
