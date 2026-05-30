@@ -13,6 +13,14 @@ type APIErrorResponse struct {
 	Error string `json:"error"`
 }
 
+type APIResponse struct {
+	Success    bool        `json:"success"`
+	StatusCode int         `json:"status_code"`
+	Message    string      `json:"message,omitempty"`
+	Data       interface{} `json:"data,omitempty"`
+	Error      string      `json:"error,omitempty"`
+}
+
 type APISuccessResponse struct {
 	Message string `json:"message"`
 }
@@ -128,7 +136,27 @@ type FlightDetailResponse struct {
 func writeJSON(w http.ResponseWriter, status int, payload interface{}) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
-	_ = json.NewEncoder(w).Encode(payload)
+
+	response := APIResponse{
+		Success:    status >= 200 && status < 300,
+		StatusCode: status,
+	}
+
+	if status >= 200 && status < 300 {
+		response.Data = payload
+
+		if successPayload, ok := payload.(APISuccessResponse); ok {
+			response.Message = successPayload.Message
+		}
+	} else {
+		response.Error = "request failed"
+
+		if errorPayload, ok := payload.(APIErrorResponse); ok {
+			response.Error = errorPayload.Error
+		}
+	}
+
+	_ = json.NewEncoder(w).Encode(response)
 }
 
 // USERS
